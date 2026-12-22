@@ -41,7 +41,7 @@ export default function Home() {
             <Row className={css.imgText}>
                 <Col>
                     <img
-                        src={f.image_src_3 ?? 'https://images.unsplash.com/photo-1511162862207-a0857d04c7b6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'}
+                        src={f.image_src_3 ?? 'https://images.unsplash.com/photo-1531771686035-25f47595c87a?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=1001&q=80'}
                         alt={f.image_alt_2 ?? 'Open Bible on a table'}
                         className={css.imgleft}
                     />
@@ -62,7 +62,7 @@ export default function Home() {
             <hr />
 
             <div className={css.card}>
-                <h3>{f.heading_2 ?? 'Who We Are (Walk 22 Dec)'}</h3>
+                <h3>{f.heading_2 ?? 'Who We Are'}</h3>
                 <p>
                     {f.para_2 ?? 'Awe & Reverence (A&R) is a software company committed to building a God-glorifying, for-profit (read: sustainable), for-Kingdom benefit, cutting-edge Christian software company.'}
                 </p>
