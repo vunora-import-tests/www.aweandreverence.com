@@ -6,16 +6,20 @@ import Date from '@/components/date';
 import { getPosts } from '@/utils/posts';
 
 import css from '@/styles/common.module.scss';
+import { fetchPage, useFields, readVunoraVisitorId } from '../../lib/vunora';
 
 export default function Blog({ posts }) {
+  // Vunora: this page stays statically generated. The visitor variant arrives from the browser refetch below, so getStaticProps is left as you wrote it.
+  const { data: cmsPage } = fetchPage('blog', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
     return (
         <Page>
-            <h1 className={css.title}>Blog</h1>
+            <h1 className={css.title}>{f.heading_1 ?? 'Blog'}</h1>
 
             <br />
 
             <img
-                src="https://images.unsplash.com/photo-1533000971552-6a962ff0b9f9?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&auto=format&fit=crop&w=1267&q=80"
+                src={f.image_src_1 ?? 'https://images.unsplash.com/photo-1533000971552-6a962ff0b9f9?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&auto=format&fit=crop&w=1267&q=80'}
                 className={css.image}
             />
 
