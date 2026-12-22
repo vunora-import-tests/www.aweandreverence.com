@@ -9,11 +9,14 @@ import _ from 'lodash';
 import Page from '@/components/base_page';
 
 import css from '@/styles/common.module.scss';
+import { fetchPage, useFields, readVunoraVisitorId } from '../../../lib/vunora';
 
 export default function TicTacToePage() {
+  const { data: cmsPage } = fetchPage('apprenticeship/projects/tictactoe', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
     return (
         <Page>
-            <h1 className={css.title}>Tic Tac Toe</h1>
+            <h1 className={css.title}>{f.heading_1 ?? 'Tic Tac Toe'}</h1>
 
             <br />
 

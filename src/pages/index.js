@@ -5,29 +5,32 @@ import { SITE_TITLE } from '@/config/seo.js';
 import Page from '@/components/base_page';
 
 import css from '@/styles/common.module.scss';
+import { fetchPage, useFields, readVunoraVisitorId } from '../lib/vunora';
 
 export default function Home() {
+  const { data: cmsPage } = fetchPage('index', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
     return (
         <Page>
             <div className={css.imgwithtext}>
                 <img
-                    src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1350&q=80"
-                    alt="Sunlight breaking through a forest canopy"
+                    src={f.image_src_1 ?? 'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1350&q=80'}
+                    alt={f.image_alt_1 ?? 'Sunlight breaking through a forest canopy'}
                     className={css.heroImage}
                 />
                 <div>
                     <div className={css.heroLogoPanel}>
                         <img
-                            src="/images/brand/awe-reverence-logo_full.png"
+                            src={f.image_src_2 ?? '/images/brand/awe-reverence-logo_full.png'}
                             alt={SITE_TITLE}
                             className={css.heroLogo}
                         />
                         <p className={css.heroVerse}>
                             <i>
-                                Because Your <b>lovingkindness is better</b>{' '}
-                                than life, My lips will praise You.
+                                {f.text_1 ?? 'Because Your'} <b>{f.text_2 ?? 'lovingkindness is better'}</b>{' '}
+                                {f.text_3 ?? 'than life, My lips will praise You.'}
                             </i>{' '}
-                            <span>- Psalm 63:3</span>
+                            <span>{f.text_4 ?? '- Psalm 63:3'}</span>
                         </p>
                     </div>
                     <h1 className={css.screenReaderOnly}>{SITE_TITLE}</h1>
@@ -38,27 +41,20 @@ export default function Home() {
             <Row className={css.imgText}>
                 <Col>
                     <img
-                        src="https://images.unsplash.com/photo-1511162862207-a0857d04c7b6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
-                        alt="Open Bible on a table"
+                        src={f.image_src_3 ?? 'https://images.unsplash.com/photo-1511162862207-a0857d04c7b6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'}
+                        alt={f.image_alt_2 ?? 'Open Bible on a table'}
                         className={css.imgleft}
                     />
                 </Col>
                 <Col>
                     <div className={css.card}>
-                        <h3>Apprenticeship</h3>
+                        <h3>{f.heading_1 ?? 'Apprenticeship'}</h3>
                         <p>
-                            In the SF Bay Area there is an ever-increasing
-                            number of people coming out of coding bootcamps
-                            trying to transition into software roles from other
-                            industries. Unfortunately, opportunities for
-                            bootcamp grads have severely declined since 2015 and
-                            many people are struggling to find employment after
-                            investing substantially into building their coding
-                            skills…
+                            {f.para_1 ?? 'In the SF Bay Area there is an ever-increasing number of people coming out of coding bootcamps trying to transition into software roles from other industries. Unfortunately, opportunities for bootcamp grads have severely declined since 2015 and many people are struggling to find employment after investing substantially into building their coding skills…'}
                         </p>
                         <br />
-                        <Button href="/apprenticeship" variant="outline-dark">
-                            Learn More
+                        <Button href={f.button_href_1 ?? '/apprenticeship'} variant="outline-dark">
+                            {f.button_label_1 ?? 'Learn More'}
                         </Button>
                     </div>
                 </Col>
@@ -66,16 +62,13 @@ export default function Home() {
             <hr />
 
             <div className={css.card}>
-                <h3>Who We Are</h3>
+                <h3>{f.heading_2 ?? 'Who We Are'}</h3>
                 <p>
-                    Awe & Reverence (A&R) is a software company committed to
-                    building a God-glorifying, for-profit (read: sustainable),
-                    for-Kingdom benefit, cutting-edge Christian software
-                    company.
+                    {f.para_2 ?? 'Awe & Reverence (A&R) is a software company committed to building a God-glorifying, for-profit (read: sustainable), for-Kingdom benefit, cutting-edge Christian software company.'}
                 </p>
                 <br />
                 <Button href="/about" variant="outline-dark">
-                    Read More
+                    {f.button_label_2 ?? 'Read More'}
                 </Button>
             </div>
         </Page>

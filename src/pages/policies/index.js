@@ -3,21 +3,24 @@ import Link from 'next/link';
 import Page from '@/components/base_page';
 
 import css from '@/styles/common.module.scss';
+import { fetchPage, useFields, readVunoraVisitorId } from '../../lib/vunora';
 
 export default function Policies() {
+  const { data: cmsPage } = fetchPage('policies', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
     return (
         <Page>
-            <h1 className={css.title}>Policies</h1>
+            <h1 className={css.title}>{f.heading_1 ?? 'Policies'}</h1>
 
             <br />
 
             <div className={css.legalContent}>
                 <ul>
                     <li>
-                        <Link href="/policies/tos">Terms of Service</Link>
+                        <Link href={f.link_href_1 ?? '/policies/tos'}>{f.text_1 ?? 'Terms of Service'}</Link>
                     </li>
                     <li>
-                        <Link href="/policies/privacy">Privacy Policy</Link>
+                        <Link href={f.link_href_2 ?? '/policies/privacy'}>{f.text_2 ?? 'Privacy Policy'}</Link>
                     </li>
                 </ul>
             </div>

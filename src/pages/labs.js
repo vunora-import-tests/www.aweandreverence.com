@@ -3,11 +3,14 @@ import { Col, Row } from 'react-bootstrap';
 import Page from '@/components/base_page';
 
 import css from '@/styles/common.module.scss';
+import { fetchPage, useFields, readVunoraVisitorId } from '../lib/vunora';
 
 export default function Labs() {
+  const { data: cmsPage } = fetchPage('labs', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
     return (
         <Page>
-            <h1 className={css.title}>Labs</h1>
+            <h1 className={css.title}>{f.heading_1 ?? 'Labs'}</h1>
 
             <br />
 
@@ -16,46 +19,39 @@ export default function Labs() {
                     <div className={css.textleft}>
                         <div className={css.card}>
                             <p>
-                                Here at Awe & Reverence, we're always cooking up
-                                ideas for new products for Kingdom-impacting
-                                products and building prototypes. As a group of
-                                creatives, artists, and builders endowed with
-                                gifts from the Creator, we're always striving to
-                                improve our craft.
+                                {f.para_1 ?? 'Here at Awe & Reverence, we\'re always cooking up ideas for new products for Kingdom-impacting products and building prototypes. As a group of creatives, artists, and builders endowed with gifts from the Creator, we\'re always striving to improve our craft.'}
                             </p>
                             <br />
                             <p>
-                                The following are some of the products that are
-                                currently under various stages (prototype,
-                                alpha, or beta) of development:
+                                {f.para_2 ?? 'The following are some of the products that are currently under various stages (prototype, alpha, or beta) of development:'}
                             </p>
                             <ul>
                                 <li>
-                                    <a href="https://john316.aweandreverence.com">
-                                        The Gospel
+                                    <a href={f.link_href_1 ?? 'https://john316.aweandreverence.com'}>
+                                        {f.link_label_1 ?? 'The Gospel'}
                                     </a>{' '}
-                                    (React Native app for sharing the gospel)
+                                    {f.item_1 ?? '(React Native app for sharing the gospel)'}
                                 </li>
                                 <li>
-                                    <a href="http://treasuredword.aweandreverence.com">
-                                        Treasured Word
+                                    <a href={f.link_href_2 ?? 'http://treasuredword.aweandreverence.com'}>
+                                        {f.link_label_2 ?? 'Treasured Word'}
                                     </a>{' '}
-                                    (social "playlists" for the Bible)
+                                    {f.item_2 ?? '(social "playlists" for the Bible)'}
                                 </li>
                                 <li>
-                                    <a href="http://imdbible.aweandreverence.com">
-                                        IMDBible
+                                    <a href={f.link_href_3 ?? 'http://imdbible.aweandreverence.com'}>
+                                        {f.link_label_3 ?? 'IMDBible'}
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="https://slackin.church">
-                                        Slackin.Church
+                                    <a href={f.link_href_4 ?? 'https://slackin.church'}>
+                                        {f.slackin_church_1 ?? 'Slackin.Church'}
                                     </a>{' '}
-                                    (Slack bot for churches)
+                                    {f.item_3 ?? '(Slack bot for churches)'}
                                 </li>
                                 <li>
-                                    <a href="http://neighbornear.me">
-                                        NeighborNear.Me
+                                    <a href={f.link_href_5 ?? 'http://neighbornear.me'}>
+                                        {f.neighbor_near_me_1 ?? 'NeighborNear.Me'}
                                     </a>
                                 </li>
                             </ul>
@@ -64,7 +60,7 @@ export default function Labs() {
                 </Col>
                 <Col>
                     <img
-                        src="https://images.unsplash.com/photo-1531771686035-25f47595c87a?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=1001&q=80"
+                        src={f.image_src_1 ?? 'https://images.unsplash.com/photo-1531771686035-25f47595c87a?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=1001&q=80'}
                         className={css.imgright}
                     />
                 </Col>

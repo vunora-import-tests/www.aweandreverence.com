@@ -5,16 +5,19 @@ import Link from 'next/link';
 import Page from '@/components/base_page';
 
 import css from '@/styles/common.module.scss';
+import { fetchPage, useFields, readVunoraVisitorId } from '../../../lib/vunora';
 
 export default function ApprenticeshipProjects() {
+  const { data: cmsPage } = fetchPage('apprenticeship/projects', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
     return (
         <Page>
-            <h1 className={css.title}>Live Instruction Projects</h1>
+            <h1 className={css.title}>{f.heading_1 ?? 'Live Instruction Projects'}</h1>
 
             <br />
 
             <img
-                src="https://images.unsplash.com/photo-1572177812156-58036aae439c?q=80&w=3870&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                src={f.image_src_1 ?? 'https://images.unsplash.com/photo-1572177812156-58036aae439c?q=80&w=3870&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'}
                 className={css.image}
             />
 
@@ -22,7 +25,7 @@ export default function ApprenticeshipProjects() {
                 <p>
                     <ul>
                         <li>
-                            <Link href="projects/tictactoe">Tic Tac Toe</Link>
+                            <Link href="projects/tictactoe">{f.text_1 ?? 'Tic Tac Toe'}</Link>
                         </li>
                     </ul>
                 </p>
