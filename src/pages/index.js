@@ -41,7 +41,7 @@ export default function Home() {
             <Row className={css.imgText}>
                 <Col>
                     <img
-                        src={f.image_src_3 ?? 'https://images.unsplash.com/photo-1531771686035-25f47595c87a?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=1001&q=80'}
+                        src={f.image_src_3 ?? 'https://images.unsplash.com/photo-1511162862207-a0857d04c7b6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'}
                         alt={f.image_alt_2 ?? 'Open Bible on a table'}
                         className={css.imgleft}
                     />
