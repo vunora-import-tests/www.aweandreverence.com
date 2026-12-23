@@ -48,7 +48,7 @@ export default function Home() {
                 </Col>
                 <Col>
                     <div className={css.card}>
-                        <h3>{f.heading_1 ?? 'Apprenticeship'}</h3>
+                        <h3>{f.heading_1 ?? 'Apprenticeship (Walk two repo)'}</h3>
                         <p>
                             {f.para_1 ?? 'In the SF Bay Area there is an ever-increasing number of people coming out of coding bootcamps trying to transition into software roles from other industries. Unfortunately, opportunities for bootcamp grads have severely declined since 2015 and many people are struggling to find employment after investing substantially into building their coding skills…'}
                         </p>
