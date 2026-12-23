@@ -68,7 +68,7 @@ export default function Home() {
                 </p>
                 <br />
                 <Button href="/about" variant="outline-dark">
-                    {f.button_label_2 ?? 'Read More (Walk two repo)'}
+                    {f.button_label_2 ?? 'Read More'}
                 </Button>
             </div>
         </Page>
