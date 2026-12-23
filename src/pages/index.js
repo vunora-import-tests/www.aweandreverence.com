@@ -62,7 +62,7 @@ export default function Home() {
             <hr />
 
             <div className={css.card}>
-                <h3>{f.heading_2 ?? 'Who We Are'}</h3>
+                <h3>{f.heading_2 ?? 'Who We Are (Walk two)'}</h3>
                 <p>
                     {f.para_2 ?? 'Awe & Reverence (A&R) is a software company committed to building a God-glorifying, for-profit (read: sustainable), for-Kingdom benefit, cutting-edge Christian software company.'}
                 </p>
