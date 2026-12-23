@@ -54,7 +54,7 @@ export default function Home() {
                         </p>
                         <br />
                         <Button href={f.button_href_1 ?? '/apprenticeship'} variant="outline-dark">
-                            {f.button_label_1 ?? 'Learn More (Walk two repo)'}
+                            {f.button_label_1 ?? 'Learn More'}
                         </Button>
                     </div>
                 </Col>
