@@ -6,9 +6,9 @@ import Page from '@/components/base_page';
 import { SKILLS_LIST } from '@/components/skills_list.js';
 
 import css from '@/styles/common.module.scss';
-import { fetchPage, useFields, readVunoraVisitorId } from '../../lib/vunora';
+import { fetchPage, useFields, readVunoraVisitorId, vunoraPagesPage as __vunoraPagesPage, vunoraStaticPageProps as __vunoraStaticPageProps } from '../../lib/vunora';
 
-export default function Apprenticeship() {
+function Apprenticeship() {
   const { data: cmsPage } = fetchPage('apprenticeship', { visitorId: readVunoraVisitorId() });
   const f = useFields(cmsPage);
     return (
@@ -161,3 +161,9 @@ export default function Apprenticeship() {
         </Page>
     );
 }
+
+// Vunora: this page's words are read from Vunora before it renders, so the HTML the server sends holds them.
+export async function getStaticProps() {
+  return __vunoraStaticPageProps({ props: {} }, 'apprenticeship', { revalidate: false });
+}
+export default __vunoraPagesPage(Apprenticeship);

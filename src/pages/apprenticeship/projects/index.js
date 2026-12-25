@@ -5,9 +5,9 @@ import Link from 'next/link';
 import Page from '@/components/base_page';
 
 import css from '@/styles/common.module.scss';
-import { fetchPage, useFields, readVunoraVisitorId } from '../../../lib/vunora';
+import { fetchPage, useFields, readVunoraVisitorId, vunoraPagesPage as __vunoraPagesPage, vunoraStaticPageProps as __vunoraStaticPageProps } from '../../../lib/vunora';
 
-export default function ApprenticeshipProjects() {
+function ApprenticeshipProjects() {
   const { data: cmsPage } = fetchPage('apprenticeship/projects', { visitorId: readVunoraVisitorId() });
   const f = useFields(cmsPage);
     return (
@@ -33,3 +33,9 @@ export default function ApprenticeshipProjects() {
         </Page>
     );
 }
+
+// Vunora: this page's words are read from Vunora before it renders, so the HTML the server sends holds them.
+export async function getStaticProps() {
+  return __vunoraStaticPageProps({ props: {} }, 'apprenticeship/projects', { revalidate: false });
+}
+export default __vunoraPagesPage(ApprenticeshipProjects);

@@ -372,6 +372,26 @@ var __VUNORA_DRAFT_FIELDS_VERSION = 1;
 var __VUNORA_DRAFT_UNPAINTED_MAX = 100;
 var __VUNORA_DRAFT_DOCUMENTS_MAX = 500;
 var __VUNORA_PAINT_COLLECTIONS = ['pages', 'shared-blocks', 'posts'];
+var __vunoraEarlierWords = {};
+function __vunoraRegisterEarlierWords(docEntry) {
+    var earlier = docEntry.earlier;
+    if (!earlier || typeof earlier !== 'object')
+        return;
+    for (var name in earlier) {
+        if (!Object.prototype.hasOwnProperty.call(earlier, name))
+            continue;
+        if (name === __VUNORA_POST_BODY_FIELD || !Array.isArray(earlier[name]))
+            continue;
+        var words = [];
+        for (var i = 0; i < earlier[name].length; i++) {
+            var w = earlier[name][i];
+            if (typeof w === 'string' && w.length <= 10000 && __vunoraNorm(w).length >= 3)
+                words.push(w);
+        }
+        if (words.length)
+            __vunoraEarlierWords[docEntry.collection + ':' + String(docEntry.documentId) + ':' + name] = words;
+    }
+}
 function __vunoraRegisterSessionDocuments(documents) {
     var accepted = [];
     if (typeof window === 'undefined')
@@ -398,6 +418,7 @@ function __vunoraRegisterSessionDocuments(documents) {
             if (!pathMatches && !(postDocs && Object.prototype.hasOwnProperty.call(postDocs, docEntry.documentId)))
                 continue;
         }
+        __vunoraRegisterEarlierWords(docEntry);
         for (var name in docEntry.fields) {
             if (!Object.prototype.hasOwnProperty.call(docEntry.fields, name))
                 continue;
@@ -473,6 +494,33 @@ function __vunoraPostDraftFieldsApplied(messageId, painted, offered, body, unpai
         fields.unpainted = unpainted.slice(0, __VUNORA_DRAFT_UNPAINTED_MAX);
     __vunoraPost(out, __VUNORA_DRAFT_FIELDS_APPLIED_TYPE, fields);
 }
+function __vunoraSetWords(el, value, tag) {
+    var shown = el.textContent || '';
+    if (shown === value)
+        return;
+    if (value && shown.trim() === value)
+        return;
+    var texts = 0;
+    var words = [];
+    var empty = [];
+    for (var i = 0; i < el.childNodes.length; i++) {
+        var node = el.childNodes[i];
+        if (node.nodeType !== 3)
+            continue;
+        texts++;
+        if ((node.nodeValue || '').trim())
+            words.push(node);
+        else if (!node.nodeValue)
+            empty.push(node);
+    }
+    var target = words.length === 1 ? words[0] : words.length === 0 && empty.length === 1 ? empty[0] : null;
+    if (words.length > 1 && tag)
+        target = __vunoraFieldTextNode(el, tag);
+    if (target && texts > 1 && !el.childElementCount)
+        target.nodeValue = value;
+    else
+        el.textContent = value;
+}
 function __vunoraPaintFieldValue(collection, docId, fieldName, value) {
     if (typeof document === 'undefined')
         return 0;
@@ -516,8 +564,7 @@ function __vunoraPaintFieldValue(collection, docId, fieldName, value) {
         if (!__vunoraInBody(pel))
             continue;
         if (__vunoraPaintsWhole(pel, tag)) {
-            if (pel.textContent !== value)
-                pel.textContent = value;
+            __vunoraSetWords(pel, value, tag);
             painted++;
             continue;
         }
@@ -625,8 +672,49 @@ function __vunoraClaimTextNodes(el, tag) {
         if (!claimed)
             open = true;
     }
-    if (open)
-        __vunoraClaimTextNodesByPlace(nodes, fields);
+    if (!open)
+        return;
+    __vunoraClaimTextNodesByPlace(nodes, fields);
+    __vunoraClaimTextNodesByEarlierWords(nodes, fields);
+}
+function __vunoraClaimTextNodesByEarlierWords(nodes, fields) {
+    var claims = [];
+    for (var f = 0; f < fields.length; f++) {
+        var tag = fields[f].tag;
+        var claimed = false;
+        for (var n = 0; n < nodes.length; n++) {
+            if (nodes[n].__vunoraFieldTag === tag) {
+                claimed = true;
+                break;
+            }
+        }
+        var words = claimed ? [] : __vunoraEarlierWords[tag] || [];
+        for (var i = 0; i < words.length; i++) {
+            var want = __vunoraNorm(words[i]);
+            var found = [];
+            for (var m = 0; m < nodes.length; m++) {
+                if (!nodes[m].__vunoraFieldTag && __vunoraNorm(nodes[m].nodeValue || '') === want)
+                    found.push(m);
+            }
+            if (found.length === 0)
+                continue;
+            if (found.length === 1)
+                claims.push({ tag: tag, at: found[0] });
+            break;
+        }
+    }
+    for (var c = 0; c < claims.length; c++) {
+        var claim = claims[c];
+        var rival = false;
+        for (var r = 0; r < claims.length; r++) {
+            if (r !== c && claims[r].at === claim.at) {
+                rival = true;
+                break;
+            }
+        }
+        if (!rival)
+            nodes[claim.at].__vunoraFieldTag = claim.tag;
+    }
 }
 function __vunoraClaimTextNodesByPlace(nodes, all) {
     var fields = [];
@@ -1320,12 +1408,14 @@ function __vunoraRunFieldMatch() {
     }
     var matched = 0;
     var anchorTagged = [];
+    var placed = {};
     for (var c = 0; c < candidates.length; c++) {
         var cand = candidates[c];
         if (!cand)
             continue;
         if (cand.elAnchor && __vunoraMatchAnchored(cand, anchorTagged)) {
             matched++;
+            placed[cand.tag] = true;
             continue;
         }
         if (cand.value.length < 3)
@@ -1382,11 +1472,106 @@ function __vunoraRunFieldMatch() {
                     hit = true;
             }
         }
-        if (hit)
+        if (hit) {
+            matched++;
+            placed[cand.tag] = true;
+        }
+    }
+    var late = __vunoraMatchEarlierWords(placed);
+    for (var l = 0; l < late.length; l++) {
+        if (byTag[late[l]])
             matched++;
     }
     window.__vunoraFieldMatch = { matched: matched, total: candidates.length };
     __vunoraPostFieldMatchReport(matched, candidates.length);
+}
+function __vunoraMatchEarlierWords(placed) {
+    var out = [];
+    var tags = [];
+    var shown = Object.create(null);
+    for (var tag in __vunoraEarlierWords) {
+        if (placed[tag] || !__vunoraNeedsPlace(tag))
+            continue;
+        tags.push(tag);
+        var own = __vunoraEarlierWords[tag] || [];
+        for (var o = 0; o < own.length; o++)
+            shown[__vunoraNorm(own[o])] = [];
+    }
+    if (tags.length === 0)
+        return out;
+    var all = document.body.getElementsByTagName('*');
+    for (var a = 0; a < all.length; a++) {
+        var el = all[a];
+        if (!el)
+            continue;
+        var keys = [];
+        for (var n = 0; n < el.childNodes.length; n++) {
+            var node = el.childNodes[n];
+            if (node && node.nodeType === 3)
+                keys.push(__vunoraNorm(node.nodeValue || ''));
+        }
+        if (keys.length > 1 && !el.childElementCount) {
+            var whole = __vunoraNorm(el.textContent || '');
+            if (keys.indexOf(whole) < 0)
+                keys.push(whole);
+        }
+        for (var k = 0; k < keys.length; k++) {
+            var list = shown[keys[k]];
+            if (list && !__vunoraFieldMatchSkip(el))
+                list.push(el);
+        }
+    }
+    var claims = [];
+    for (var g = 0; g < tags.length; g++) {
+        var words = __vunoraEarlierWords[tags[g]] || [];
+        for (var i = 0; i < words.length; i++) {
+            var hits = shown[__vunoraNorm(words[i])] || [];
+            var free = [];
+            for (var h = 0; h < hits.length; h++) {
+                var hel = hits[h];
+                if (hel && !hel.getAttribute('data-vunora-field'))
+                    free.push(hel);
+            }
+            if (free.length === 0)
+                continue;
+            if (free.length === 1)
+                claims.push({ tag: tags[g], el: free[0] });
+            break;
+        }
+    }
+    for (var c = 0; c < claims.length; c++) {
+        var claim = claims[c];
+        var rival = false;
+        for (var r = 0; r < claims.length; r++) {
+            if (r !== c && claims[r].el === claim.el) {
+                rival = true;
+                break;
+            }
+        }
+        if (rival)
+            continue;
+        claim.el.setAttribute('data-vunora-field', claim.tag);
+        out.push(claim.tag);
+    }
+    return out;
+}
+function __vunoraNeedsPlace(tag) {
+    var info = __vunoraParseFieldTag(tag);
+    if (!info || __vunoraStoredFieldValue(info.collection, info.docId, info.fieldName) === null)
+        return false;
+    var anchor = __vunoraLocatorAnchor(info.collection, info.docId, info.fieldName);
+    if (__vunoraIsAttrAnchor(anchor))
+        return false;
+    try {
+        var esc = String(tag).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+        if (document.querySelector('[data-vunora-field="' + esc + '"]'))
+            return false;
+        var elAnchor = anchor ? __vunoraElementAnchor(anchor) : null;
+        return !elAnchor || !document.querySelector(__vunoraAnchorSelector(elAnchor));
+    }
+    catch (e) {
+        return false;
+    }
 }
 var __vunoraLastMatchReport = null;
 function __vunoraPostFieldMatchReport(matched, total) {
@@ -2830,7 +3015,7 @@ function __vunoraCanvasFlipText(el, anchor, value, unlock) {
         catch (e) { /* noop */ }
     }
     var land = function () {
-        el.textContent = value;
+        __vunoraSetWords(el, value);
         if (unlock)
             el.removeAttribute('data-vunora-compare-locked');
     };
@@ -3983,8 +4168,7 @@ function initVunoraClickToEdit() {
                     }
                     catch (e) { /* noop */ }
                 }
-                if (previewTextEl.textContent !== data.value)
-                    previewTextEl.textContent = data.value;
+                __vunoraSetWords(previewTextEl, data.value);
                 return;
             }
             __vunoraCanvasFlipText(previewTextEl, data.anchor, data.value, previewSide === 'after');

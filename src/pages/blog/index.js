@@ -6,10 +6,10 @@ import Date from '@/components/date';
 import { getPosts } from '@/utils/posts';
 
 import css from '@/styles/common.module.scss';
-import { fetchPage, useFields, readVunoraVisitorId } from '../../lib/vunora';
+import { fetchPage, useFields, readVunoraVisitorId, vunoraPagesPage as __vunoraPagesPage, vunoraStaticPageProps as __vunoraStaticPageProps } from '../../lib/vunora';
 
-export default function Blog({ posts }) {
-  // Vunora: this page stays statically generated. The visitor variant arrives from the browser refetch below, so getStaticProps is left as you wrote it.
+function Blog({ posts }) {
+  // Vunora: this page stays statically generated. The visitor variant arrives from the browser refetch below, and the getStaticProps you wrote runs inside the one exported at the end of this file.
   const { data: cmsPage } = fetchPage('blog', { visitorId: readVunoraVisitorId() });
   const f = useFields(cmsPage);
     return (
@@ -51,7 +51,7 @@ export default function Blog({ posts }) {
     );
 }
 
-export async function getStaticProps() {
+async function __vunoraPageGetStaticProps() {
     const posts = getPosts();
     return {
         props: {
@@ -59,3 +59,9 @@ export async function getStaticProps() {
         },
     };
 }
+
+// Vunora: this page's words are read from Vunora before it renders, so the HTML the server sends holds them.
+export async function getStaticProps(...args) {
+  return __vunoraStaticPageProps(__vunoraPageGetStaticProps(...args), 'blog', { revalidate: false });
+}
+export default __vunoraPagesPage(Blog);
