@@ -5,7 +5,7 @@
 const BAKED_API_URL = "https://vunora-app-732451081678.us-east4.run.app";
 const BAKED_WEBSITE_ID = "34";
 const BAKED_PUBLISHABLE_KEY = "vnr_pk_a0ea4439f883f995e14eebeffcc49e23ad1ace73d61ac74e";
-const BAKED_SITE_URL = null;
+const BAKED_SITE_URL = "https://it-export-aweandreverence.vercel.app";
 const BAKED_CONSENT = null;
 export const vunoraConsentSignal = () => BAKED_CONSENT;
 const PUBLIC_API_URL = process.env.NEXT_PUBLIC_VUNORA_API_URL ?? BAKED_API_URL ?? undefined;
