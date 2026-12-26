@@ -30,7 +30,7 @@ export default function Home() {
                                 {f.text_1 ?? 'Because Your'} <b>{f.text_2 ?? 'lovingkindness is better'}</b>{' '}
                                 {f.text_3 ?? 'than life, My lips will praise You.'}
                             </i>{' '}
-                            <span>{f.text_4 ?? '- Psalm 63:3'}</span>
+                            <span>{f.text_4 ?? '- Psaalm 63:3'}</span>
                         </p>
                     </div>
                     <h1 className={css.screenReaderOnly}>{SITE_TITLE}</h1>
