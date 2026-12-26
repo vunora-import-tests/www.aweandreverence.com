@@ -3,9 +3,9 @@ import { Col, Row } from 'react-bootstrap';
 import Page from '@/components/base_page';
 
 import css from '@/styles/common.module.scss';
-import { fetchPage, useFields, readVunoraVisitorId } from '../lib/vunora';
+import { fetchPage, useFields, readVunoraVisitorId, vunoraPagesPage as __vunoraPagesPage, vunoraStaticPageProps as __vunoraStaticPageProps } from '../lib/vunora';
 
-export default function Labs() {
+function Labs() {
   const { data: cmsPage } = fetchPage('labs', { visitorId: readVunoraVisitorId() });
   const f = useFields(cmsPage);
     return (
@@ -68,3 +68,9 @@ export default function Labs() {
         </Page>
     );
 }
+
+// Vunora: this page's words are read from Vunora before it renders, so the HTML the server sends holds them.
+export async function getStaticProps() {
+  return __vunoraStaticPageProps({ props: {} }, 'labs', { revalidate: false });
+}
+export default __vunoraPagesPage(Labs);
