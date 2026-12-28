@@ -9,11 +9,14 @@ import _ from 'lodash';
 import Page from '@/components/base_page';
 
 import css from '@/styles/common.module.scss';
+import { fetchPage, useFields, readVunoraVisitorId, vunoraPagesPage as __vunoraPagesPage, vunoraStaticPageProps as __vunoraStaticPageProps } from '../../../lib/vunora';
 
-export default function TicTacToePage() {
+function TicTacToePage() {
+  const { data: cmsPage } = fetchPage('apprenticeship/projects/tictactoe', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
     return (
         <Page>
-            <h1 className={css.title}>Tic Tac Toe</h1>
+            <h1 className={css.title}>{f.heading_1 ?? 'Tic Tac Toe'}</h1>
 
             <br />
 
@@ -504,3 +507,9 @@ class TicTacToeControls extends React.Component {
         );
     }
 }
+
+// Vunora: this page's words are read from Vunora before it renders, so the HTML the server sends holds them.
+export async function getStaticProps() {
+  return __vunoraStaticPageProps({ props: {} }, 'apprenticeship/projects/tictactoe', { revalidate: false, blocks: ['1862275f66ab4da9', '25c78168d6ba1cf3', 'd6cd281c7c8597ae'] });
+}
+export default __vunoraPagesPage(TicTacToePage);
