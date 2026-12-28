@@ -21,7 +21,7 @@ function Home() {
                 <div>
                     <div className={css.heroLogoPanel}>
                         <img
-                            src={f.image_src_2 ?? '/images/brand/awe-reverence-logo_full.png'}
+                            src={f.image_src_2 ?? '/images/brand/awe-reverence-logotype.png'}
                             alt={SITE_TITLE}
                             className={css.heroLogo}
                         />
