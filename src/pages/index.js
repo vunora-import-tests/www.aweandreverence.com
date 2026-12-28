@@ -21,7 +21,7 @@ function Home() {
                 <div>
                     <div className={css.heroLogoPanel}>
                         <img
-                            src={f.image_src_2 ?? '/images/brand/awe-reverence-logotype.png'}
+                            src={f.image_src_2 ?? '/images/brand/awe-reverence-logo_full.png'}
                             alt={SITE_TITLE}
                             className={css.heroLogo}
                         />
@@ -62,7 +62,7 @@ function Home() {
             <hr />
 
             <div className={css.card}>
-                <h3>{f.heading_2 ?? 'Who We Are QA29 A'}</h3>
+                <h3>{f.heading_2 ?? 'Who We Are'}</h3>
                 <p>
                     {f.para_2 ?? 'Awe & Reverence (A&R) is a software company committed to building a God-glorifying, for-profit (read: sustainable), for-Kingdom benefit, cutting-edge Christian software company.'}
                 </p>
