@@ -8,8 +8,11 @@ import classNames from 'classnames';
 import { NAV_LINKS } from '@/config/nav_links.js';
 
 import css from '@/styles/header.module.scss';
+import { fetchSharedBlock, useSharedFields } from '../lib/vunora';
 
 export function Header({ children }) {
+  const sb = fetchSharedBlock('25c78168d6ba1cf3');
+  const f = useSharedFields(sb.data);
     const router = useRouter();
     const navItemsJSX = NAV_LINKS.map((link, index) => {
         const classes = classNames({
@@ -39,10 +42,10 @@ export function Header({ children }) {
                     <Navbar.Brand
                         href="/"
                         className={css.brand}
-                        aria-label="Awe & Reverence home"
+                        aria-label={f.navbar_brand_aria_label_1 ?? 'Awe & Reverence home'}
                     >
                         <img
-                            src="/images/brand/awe-reverence-logotype.png"
+                            src={f.image_src_1 ?? '/images/brand/awe-reverence-logotype.png'}
                             alt=""
                             className={css.brandWordmark}
                         />
