@@ -48,7 +48,7 @@ function Home() {
                 </Col>
                 <Col>
                     <div className={css.card}>
-                        <h3>{f.heading_1 ?? 'Apprenticeship QA29 Current'}</h3>
+                        <h3>{f.heading_1 ?? 'Apprenticeship'}</h3>
                         <p>
                             {f.para_1 ?? 'In the SF Bay Area there is an ever-increasing number of people coming out of coding bootcamps trying to transition into software roles from other industries. Unfortunately, opportunities for bootcamp grads have severely declined since 2015 and many people are struggling to find employment after investing substantially into building their coding skills…'}
                         </p>
@@ -62,7 +62,7 @@ function Home() {
             <hr />
 
             <div className={css.card}>
-                <h3>{f.heading_2 ?? 'Who We Are QA29 Saved'}</h3>
+                <h3>{f.heading_2 ?? 'Who We Are'}</h3>
                 <p>
                     {f.para_2 ?? 'Awe & Reverence (A&R) is a software company committed to building a God-glorifying, for-profit (read: sustainable), for-Kingdom benefit, cutting-edge Christian software company.'}
                 </p>
